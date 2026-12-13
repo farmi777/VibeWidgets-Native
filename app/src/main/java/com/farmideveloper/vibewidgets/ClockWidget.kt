@@ -1,6 +1,8 @@
 package com.farmideveloper.vibewidgets
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -40,6 +42,17 @@ class ClockWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val bg = BackgroundManager.getBackgroundFile(context)
+        val bitmap: Bitmap? = if (bg.exists()) {
+            try {
+                val opts = BitmapFactory.Options().apply { inSampleSize = 2 }
+                BitmapFactory.decodeFile(bg.absolutePath, opts)
+            } catch (e: Exception) {
+                null
+            }
+        } else {
+            null
+        }
+
         val glass = context.clockGlass
         val rv = RemoteViews(context.packageName, R.layout.widget_clock_text)
 
@@ -49,14 +62,13 @@ class ClockWidget : GlanceAppWidget() {
         val date = SimpleDateFormat("d MMMM", localeRu).format(Date())
 
         provideContent {
-            ClockContent(bg.exists(), bg, glass, rv, dayNameCap, date)
+            ClockContent(bitmap, glass, rv, dayNameCap, date)
         }
     }
 
     @Composable
     private fun ClockContent(
-        hasBg: Boolean,
-        bg: java.io.File,
+        bitmap: Bitmap?,
         glass: Boolean,
         rv: RemoteViews,
         dayName: String,
@@ -69,9 +81,9 @@ class ClockWidget : GlanceAppWidget() {
                 .clickable(actionStartActivity<MainActivity>()),
             contentAlignment = Alignment.Center
         ) {
-            if (hasBg && !glass) {
+            if (bitmap != null && !glass) {
                 Image(
-                    provider = ImageProvider(bg),
+                    provider = ImageProvider(bitmap),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = GlanceModifier.fillMaxSize()
