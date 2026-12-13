@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vibe Widgets</string>
+
+    <string name="widget_weather_label">Vibe · Погода</string>
+    <string name="widget_weather_desc">HD пейзаж + погода</string>
+    <string name="widget_clock_label">Vibe · Часы</string>
+    <string name="widget_clock_desc">HD пейзаж + системные часы</string>
+    <string name="widget_note_label">Vibe · Заметка</string>
+    <string name="widget_note_desc">Заметка на рабочем столе</string>
+</resources>
